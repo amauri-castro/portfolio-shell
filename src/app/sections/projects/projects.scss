@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+section {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 5rem var(--page-padding);
+}
+
+header {
+  margin-bottom: 3rem;
+}
+
+header p,
+h2,
+h3,
+article p {
+  margin: 0;
+}
+
+h2 {
+  margin-top: 0.5rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+article {
+  padding: 2rem 0;
+  border-top: 1px solid #d1d5db;
+}
+
+article:last-child {
+  border-bottom: 1px solid #d1d5db;
+}
+
+article p {
+  max-width: 45rem;
+  margin-top: 1rem;
+  line-height: 1.6;
+}
