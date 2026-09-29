@@ -1,16 +1,13 @@
-import { Component, signal } from '@angular/core';
-import { Hero } from "./sections/hero/hero";
-import { Header } from "./components/header/header";
-import { Projects } from "./sections/projects/projects";
-import { Footer } from "./components/footer/footer";
+import { Component } from '@angular/core';
+import { Footer } from './components/footer/footer';
+import { Header } from './components/header/header';
+import { Hero } from './sections/hero/hero';
+import { Projects } from './sections/projects/projects';
 
 @Component({
   selector: 'app-root',
-  imports: [Hero, Header, Projects, Footer],
+  imports: [Header, Hero, Projects, Footer],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
-export class App {
-  
-  protected readonly title = signal('portfolio-shell');
-}
+export class App {}
