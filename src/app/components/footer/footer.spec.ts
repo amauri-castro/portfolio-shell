@@ -1,22 +1,13 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 
 import { Footer } from './footer';
 
 describe('Footer', () => {
-  let component: Footer;
-  let fixture: ComponentFixture<Footer>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Footer],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(Footer);
-    component = fixture.componentInstance;
+  it('should identify the author in the footer', async () => {
+    const fixture = TestBed.createComponent(Footer);
     await fixture.whenStable();
-  });
+    const page = fixture.nativeElement as HTMLElement;
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(page.querySelector('footer')?.textContent).toContain('Amauri Castro');
   });
 });

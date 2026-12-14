@@ -1,22 +1,14 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 
 import { Header } from './header';
 
 describe('Header', () => {
-  let component: Header;
-  let fixture: ComponentFixture<Header>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Header],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(Header);
-    component = fixture.componentInstance;
+  it('should provide a route back to the top and a named navigation landmark', async () => {
+    const fixture = TestBed.createComponent(Header);
     await fixture.whenStable();
-  });
+    const page = fixture.nativeElement as HTMLElement;
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(page.querySelector('header > a[href="#"]')?.textContent).toContain('Amauri Castro');
+    expect(page.querySelector('nav')?.getAttribute('aria-label')).toBe('Navegação principal');
   });
 });

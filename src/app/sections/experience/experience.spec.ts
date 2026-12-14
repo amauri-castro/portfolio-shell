@@ -12,6 +12,6 @@ describe('Experience', () => {
       'Desenvolvedor Java Full Stack',
     );
     const dates = page.querySelectorAll<HTMLTimeElement>('article time');
-    expect(Array.from(dates, (date) => date.dateTime)).toEqual(['2023-09', '2026-08']);
+    expect(Array.from(dates, (date) => date.dateTime)).toEqual(['2023-09', '2026-12']);
   });
 });

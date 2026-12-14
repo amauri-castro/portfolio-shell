@@ -8,10 +8,14 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('should create the app', () => {
+  it('should give each internal link a unique destination', async () => {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+
+    for (const link of page.querySelectorAll<HTMLAnchorElement>('a[href^="#"]:not([href="#"])')) {
+      expect(page.querySelectorAll(link.hash)).toHaveLength(1);
+    }
   });
 
   it('should render the hero heading', async () => {
