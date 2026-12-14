@@ -4,25 +4,41 @@
     <h2>Projetos</h2>
   </header>
 
-  <article>
-    <h3>Portfolio</h3>
+  @for (project of projects; track project.id) {
+    <article [attr.aria-labelledby]="project.id">
+      <div class="heading">
+        <h3 [id]="project.id">{{ project.title }}</h3>
+        <span class="status">{{ project.status }}</span>
+      </div>
 
-    <p>
-      Meu portfólio pessoal desenvolvido com Angular e publicado no
-      Cloudflare Pages.
-    </p>
+      <p>{{ project.description }}</p>
 
-    <p>Angular • TypeScript • SCSS</p>
-  </article>
+      <ul aria-label="Tecnologias">
+        @for (technology of project.technologies; track technology) {
+          <li>{{ technology }}</li>
+        }
+      </ul>
 
-  <article>
-    <h3>Estação Meteorológica</h3>
-
-    <p>
-      Projeto em desenvolvimento para coleta e visualização de dados
-      meteorológicos utilizando ESP32 e backend Java.
-    </p>
-
-    <p>Java • Spring Boot • ESP32 • PostgreSQL</p>
-  </article>
+      <div class="links">
+        <a
+          [href]="project.repositoryUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'Ver repositório de ' + project.title + ' (abre em nova aba)'"
+        >
+          Ver repositório
+        </a>
+        @if (project.demoUrl) {
+          <a
+            [href]="project.demoUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="'Ver site publicado de ' + project.title + ' (abre em nova aba)'"
+          >
+            Ver site publicado
+          </a>
+        }
+      </div>
+    </article>
+  }
 </section>
