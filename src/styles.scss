@@ -4,7 +4,7 @@
   --color-border: #d1d5db;
 
   --content-width: 72rem;
-  --page-padding: 1.5rem;
+  --page-padding: clamp(1rem, 5vw, 1.5rem);
 }
 
 *,
@@ -13,16 +13,34 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   margin: 0;
-  min-width: 320px;
+  overflow-wrap: anywhere;
 
   font-family: system-ui, sans-serif;
 
   color: var(--color-text);
   background: var(--color-background);
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 0.2em;
+}
+
+a:is(:hover, :focus-visible, :active) {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
