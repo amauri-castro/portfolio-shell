@@ -42,4 +42,15 @@ describe('App', () => {
     expect(page.querySelector('app-hero a[href="#projects"]')).toBeTruthy();
     expect(page.querySelector('main section#projects h2')?.textContent).toContain('Projetos');
   });
+
+  it('should link the navigation to the professional sections', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+
+    for (const id of ['about', 'experience', 'contact']) {
+      expect(page.querySelector(`nav a[href="#${id}"]`)).toBeTruthy();
+      expect(page.querySelector(`main section#${id} h2`)?.textContent).toBeTruthy();
+    }
+  });
 });
