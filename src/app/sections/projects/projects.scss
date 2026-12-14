@@ -42,3 +42,42 @@ article p {
   margin-top: var(--space-2);
   color: var(--color-text-secondary);
 }
+
+.heading,
+ul,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.heading {
+  gap: var(--space-1) var(--space-2);
+}
+
+.status {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+ul {
+  gap: var(--space-1);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 0.25rem var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--space-1);
+  background: var(--color-surface);
+  font-size: 0.875rem;
+}
+
+.links {
+  column-gap: var(--space-3);
+  margin-top: var(--space-2);
+  font-weight: 600;
+}
