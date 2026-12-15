@@ -13,3 +13,7 @@
   top: 0.5rem;
   transform: none;
 }
+
+main:focus-visible {
+  outline-offset: -4px;
+}

@@ -68,8 +68,7 @@
   }
 
   a {
-    transition-property: color, background-color, border-color;
-    transition-duration: var(--transition-duration);
+    transition: text-underline-offset var(--transition-duration);
   }
 }
 
@@ -152,6 +151,7 @@ a {
 
 a:is(:hover, :focus-visible, :active) {
   text-decoration: underline;
+  text-underline-offset: 0.3em;
   text-decoration-color: var(--color-accent);
   text-decoration-thickness: 2px;
 }
