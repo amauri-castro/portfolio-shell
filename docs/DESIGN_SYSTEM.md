@@ -1,55 +1,48 @@
-# Engineering Editorial — Design System v1.0
+# Engineering Editorial — Sistema de design v1.0
 
-## Propósito
-Identidade do portfolio-shell: minimalismo editorial, precisão técnica, sobriedade e manutenção simples. A tipografia e o conteúdo são protagonistas. Evitar estética de terminal, neon, gradientes, glassmorphism, sombras decorativas, excesso de badges e animações.
+A tipografia e o conteúdo orientam a leitura. Use espaço em branco e divisores discretos. Evite sombras decorativas, gradientes, efeitos de terminal e animações ornamentais.
 
-## Tokens semânticos
-Centralizar em CSS Custom Properties; componentes consomem tokens, não valores de paleta nem condicionais de tema.
+## Cores e marca
 
-| Token | Light | Dark |
-|---|---|---|
-| --color-bg | #FAFAF8 | #101113 |
-| --color-surface | #FFFFFF | #191B1F |
-| --color-border | #E2E2DE | #2D3036 |
-| --color-text | #202124 | #F4F4F5 |
-| --color-text-secondary | #555960 | #A1A1AA |
-| --color-text-muted | #71757D | #85858E |
-| --color-accent | #A26316 | #E9A23B |
-| --color-accent-subtle | #F7EDDD | #30271C |
-| --color-action-bg | #242528 | #E9A23B |
-| --color-action-text | #FFFFFF | #101113 |
+Os componentes usam os tokens semânticos de [`src/styles.scss`](../src/styles.scss). A função `light-dark()` escolhe a cor de acordo com o `color-scheme` ativo.
 
-Âmbar reservado a marca, metadados, pequenos detalhes, foco e ação principal no dark. Bordas decorativas não substituem indicadores de foco ou limites essenciais de controles. Status deve conter texto, não depender de cor. Validar contraste de todas as combinações reais, inclusive hover, foco e superfícies tingidas; ajustar tokens se necessário e documentar. WCAG 2.2 AA: texto comum 4,5:1; texto grande e indicadores não textuais essenciais 3:1.
+| Token                    | Claro     | Escuro    |
+| ------------------------ | --------- | --------- |
+| `--color-bg`             | `#FAFAF8` | `#101113` |
+| `--color-surface`        | `#FFFFFF` | `#191B1F` |
+| `--color-border`         | `#E2E2DE` | `#2D3036` |
+| `--color-text`           | `#202124` | `#F4F4F5` |
+| `--color-text-secondary` | `#555960` | `#A1A1AA` |
+| `--color-text-muted`     | `#6F737B` | `#85858E` |
+| `--color-accent`         | `#A26316` | `#E9A23B` |
+| `--color-accent-subtle`  | `#F7EDDD` | `#30271C` |
+| `--color-action-bg`      | `#242528` | `#E9A23B` |
+| `--color-action-text`    | `#FFFFFF` | `#101113` |
 
-## Tipografia
-Geist para interface, JetBrains Mono para numeração, tecnologias e datas. Hospedar WOFF2 localmente, com licença correspondente, font-display: swap e fallbacks system-ui/sans-serif e monospace. Garantir caracteres pt-BR; evitar carregar pesos não utilizados.
+A marca `ac.` tem ponto âmbar. Favicons e ícones usam letras claras sobre fundo escuro. Reserve o âmbar para detalhes, metadados, foco e ação primária no tema escuro.
 
-| Uso | Tamanho | Peso | Line-height sugerido |
-|---|---|---|---|
-| H1 | 36–56px fluido | 600 | 1.1 |
-| H2 | 26–32px fluido | 600 | 1.2 |
-| H3 | 18–22px | 600 | 1.35 |
-| Subtítulo | 18–24px | 400 | 1.4 |
-| Corpo | 16px | 400 | 1.65 |
-| Secundário | 14px | 400 | 1.5 |
-| Metadados | 12–13px | 400–500 | 1.5 |
+O texto discreto `#6F737B` sobre `#FAFAF8` atinge 4,55:1. Verifique cada combinação de texto e fundo, inclusive em superfícies tingidas. Para WCAG 2.2 AA, use no mínimo 4,5:1 para texto comum e 3:1 para texto grande e indicadores visuais essenciais.
 
-Usar rem e clamp quando apropriado; não impedir zoom. Maiúsculas apenas em rótulos breves.
+## Tipografia e espaço
 
-## Layout
-- Container máximo existente: 72rem; preservar margem lateral fluida.
-- Largura de leitura: cerca de 65ch.
-- Escala de espaçamento: 4, 8, 12, 16, 24, 32, 48, 64, 80, 96px (preferir rem). Nomear tokens de forma consistente; aproveitar os existentes.
-- Seções: 64–96px; cards: gap 16–24px. Reduzir no mobile quando necessário.
-- Bordas 1px, raios 4px e 8px, sem sombras por padrão.
-- Transições discretas de 180ms; desativar movimentos não essenciais com prefers-reduced-motion.
-- Áreas de interação de pelo menos 44px, foco visível e sem recortes.
+Geist é a fonte da interface. JetBrains Mono identifica numeração, datas, tecnologias e código. Os [arquivos WOFF2 e as licenças OFL](../public/fonts/) ficam no projeto. Preserve os caracteres do português, `font-display: swap` e as fontes alternativas do sistema.
 
-## Temas
-Preferência do sistema na primeira visita, escolha manual persistida localmente. Controle acessível com estado/nome compreensível e possibilidade de retornar ao modo sistema. CSS deve funcionar sem JavaScript com preferência do sistema. Aplicar tema persistido antes da primeira pintura quando viável, sem comprometer CSP, prerender ou hidratação. Acesso a window, localStorage e matchMedia somente em contexto apropriado de navegador, com fallback em caso de indisponibilidade. Não alterar a estrutura inicial do DOM conforme o tema de forma incompatível com hidratação. Sincronizar color-scheme e theme-color quando aplicável.
+| Uso              | Tamanho de referência | Peso    | Entrelinha |
+| ---------------- | --------------------- | ------- | ---------- |
+| H1               | 36–56 px              | 600     | 1.1        |
+| H2               | 26–32 px              | 600     | 1.2        |
+| H3               | 18–22 px              | 600     | 1.35       |
+| Subtítulo        | 18–24 px              | 400     | 1.4        |
+| Corpo            | 16 px                 | 400     | 1.65       |
+| Texto secundário | 14 px                 | 400     | 1.5        |
+| Metadados        | 13 px                 | 400–500 | 1.5        |
 
-## Componentes e estados
-Marca ac. com ponto âmbar; link ao topo com nome acessível completo. Ação primária sólida, secundária contornada; links textuais claramente identificáveis. Cards de projeto com borda, mídia, status textual, título, descrição, tecnologias e links. SVGs simples para poucos ícones, sem instalar biblioteca; ícones decorativos ocultos de tecnologias assistivas. Estados normal, hover, focus-visible e active coerentes; não depender de hover.
+- Use `rem` e `clamp()` para tamanhos fluidos. Reserve maiúsculas para rótulos curtos.
+- Limite o conteúdo a `72rem` e a leitura a cerca de `65ch`. Mantenha margens fluidas.
+- Reutilize os tokens `--space-*`, divisores de 1 px e raios de 4 ou 8 px.
 
-## Implementação
-Preservar SCSS local dos componentes e estilos globais compartilhados. Separar tokens, tipografia e base somente se melhorar legibilidade. Não introduzir framework CSS, biblioteca de UI, abstrações genéricas ou dependências desnecessárias. Este documento define intenção visual; UI_SPECIFICATION.md define composição. Mudanças relevantes devem ser documentadas.
+## Interação
+
+- A ação primária é sólida e a secundária, contornada. Mantenha links reconhecíveis e alvos de pelo menos 44 × 44 px.
+- Use foco visível de 2 px. Em `main`, o contorno fica dentro da área de conteúdo para evitar cortes nas bordas da tela.
+- As cores mudam imediatamente para preservar o contraste na troca de tema. A transição de 180 ms atua na distância do sublinhado. Com movimento reduzido, desative a transição e a rolagem suave.
