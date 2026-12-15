@@ -3,8 +3,8 @@
   top: 0;
   left: var(--page-padding);
   max-width: calc(100% - 2 * var(--page-padding));
-  padding: 0.75rem;
-  background: var(--color-background);
+  padding: var(--space-1-5);
+  background: var(--color-bg);
   color: var(--color-text);
   transform: translateY(-110%);
 }

@@ -5,7 +5,7 @@
 header {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 0.75rem var(--page-padding);
+  padding: var(--space-1-5) var(--page-padding);
 
   display: flex;
   flex-wrap: wrap;
@@ -26,12 +26,12 @@ nav {
 }
 
 .brand {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 @media (max-width: 24rem) {
   nav {
     column-gap: var(--space-2);
-    font-size: 0.875rem;
+    font-size: var(--font-size-secondary);
   }
 }

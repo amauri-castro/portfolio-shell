@@ -7,7 +7,7 @@ footer {
   margin: 0 auto;
   padding: var(--space-4) var(--page-padding);
   color: var(--color-text-secondary);
-  border-top: 1px solid var(--color-border);
+  border-top: var(--divider);
 }
 
 p {
