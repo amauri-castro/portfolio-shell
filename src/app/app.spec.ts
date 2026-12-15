@@ -47,6 +47,22 @@ describe('App', () => {
     expect(page.querySelector('main section#projects h2')?.textContent).toContain('Projetos');
   });
 
+  it('should number the four sections without changing their accessible headings', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const headings = page.querySelectorAll('main section > h2');
+    expect(
+      Array.from(headings, (h) => h.querySelector('[aria-hidden="true"]')?.textContent),
+    ).toEqual(['01 /', '02 /', '03 /', '04 /']);
+    expect(Array.from(headings, (h) => h.lastChild?.textContent?.trim())).toEqual([
+      'Projetos',
+      'Sobre',
+      'Experiência',
+      'Contato',
+    ]);
+  });
+
   it('should link the navigation to the professional sections', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
