@@ -44,4 +44,25 @@ describe('Projects', () => {
       'https://github.com/amauri-castro/estacao-meteorologica',
     );
   });
+
+  it('should show a real portfolio preview and a decorative text fallback for the station', () => {
+    const preview = page.querySelector('article[aria-labelledby="portfolio-shell"] img');
+    expect(preview?.getAttribute('src')).toBe('/projects/portfolio.webp');
+    expect(preview?.getAttribute('alt')).toContain('Amauri Castro');
+    const station = page.querySelector('article[aria-labelledby="estacao-meteorologica"]');
+    expect(station?.querySelector('img')).toBeNull();
+    expect(station?.querySelector('.fallback[aria-hidden="true"]')?.textContent).toContain(
+      'Estação Meteorológica',
+    );
+  });
+
+  it('should keep the section number decorative and external links safe', () => {
+    expect(page.querySelector('h2 [aria-hidden="true"]')?.textContent).toBe('01 /');
+    for (const link of page.querySelectorAll<HTMLAnchorElement>('article a')) {
+      expect(link.target).toBe('_blank');
+      expect(link.relList.contains('noopener')).toBe(true);
+      expect(link.relList.contains('noreferrer')).toBe(true);
+      expect(link.getAttribute('aria-label')).toContain('abre em nova aba');
+    }
+  });
 });
