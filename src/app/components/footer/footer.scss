@@ -5,11 +5,14 @@
 footer {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-4) var(--page-padding);
-  color: var(--color-text-secondary);
-  border-top: 1px solid var(--color-border);
+  padding-inline: var(--page-padding);
 }
 
 p {
   margin: 0;
+  padding-block: var(--space-4);
+  border-top: var(--divider);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-secondary);
+  line-height: 1.5;
 }

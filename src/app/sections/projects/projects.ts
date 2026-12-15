@@ -8,6 +8,7 @@ interface Project {
   technologies: readonly string[];
   repositoryUrl: string;
   demoUrl?: string;
+  image?: { src: string; alt: string };
 }
 
 @Component({
@@ -20,6 +21,10 @@ export class Projects {
   protected readonly projects: readonly Project[] = [
     {
       id: 'portfolio-shell',
+      image: {
+        src: '/projects/portfolio.webp',
+        alt: 'Página inicial do portfólio de Amauri Castro em tema escuro',
+      },
       title: 'Portfólio pessoal',
       status: 'Publicado',
       description:

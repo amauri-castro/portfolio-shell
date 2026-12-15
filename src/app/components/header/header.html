@@ -1,5 +1,5 @@
 <header>
-  <a class="brand" href="#">Amauri Castro</a>
+  <a class="brand" href="#" aria-label="Amauri Castro">ac<span>.</span></a>
 
   <nav aria-label="Navegação principal">
     <a href="#projects">Projetos</a>
@@ -7,4 +7,18 @@
     <a href="#experience">Experiência</a>
     <a href="#contact">Contato</a>
   </nav>
+
+  <label>
+    Tema
+    <select
+      #choice
+      [disabled]="!theme()"
+      [value]="theme() ?? 'system'"
+      (change)="changeTheme(choice.value)"
+    >
+      <option value="system">Sistema</option>
+      <option value="light">Claro</option>
+      <option value="dark">Escuro</option>
+    </select>
+  </label>
 </header>

@@ -8,6 +8,6 @@ describe('Footer', () => {
     await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;
 
-    expect(page.querySelector('footer')?.textContent).toContain('Amauri Castro');
+    expect(page.querySelector('footer')?.textContent).toContain('Amauri Castro · 2026');
   });
 });

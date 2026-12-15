@@ -1,24 +1,59 @@
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 400 500;
+  font-display: swap;
+}
+
 :root {
-  --color-background: #ffffff;
-  --color-text: #111827;
-  --color-text-secondary: #4b5563;
-  --color-accent: #1d4ed8;
-  --color-accent-hover: #1e40af;
-  --color-surface: #f9fafb;
-  --color-border: #d1d5db;
+  color-scheme: light dark;
 
-  --font-size-display: clamp(3rem, 8vw, 6rem);
-  --font-size-heading: clamp(2rem, 5vw, 3.5rem);
-  --font-size-subtitle: clamp(1.5rem, 4vw, 2.5rem);
-  --font-size-title: 1.25rem;
+  --color-bg: light-dark(#fafaf8, #101113);
+  --color-surface: light-dark(#ffffff, #191b1f);
+  --color-border: light-dark(#e2e2de, #2d3036);
+  --color-text: light-dark(#202124, #f4f4f5);
+  --color-text-secondary: light-dark(#555960, #a1a1aa);
+  // Ajuste para contraste AA sobre o fundo claro (4,55:1).
+  --color-text-muted: light-dark(#6f737b, #85858e);
+  --color-accent: light-dark(#a26316, #e9a23b);
+  --color-accent-subtle: light-dark(#f7eddd, #30271c);
+  --color-action-bg: light-dark(#242528, #e9a23b);
+  --color-action-text: light-dark(#ffffff, #101113);
 
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-size-display: clamp(2.25rem, 1.75rem + 2.5vw, 3.5rem);
+  --font-size-heading: clamp(1.625rem, 1.475rem + 0.75vw, 2rem);
+  --font-size-title: clamp(1.125rem, 1.025rem + 0.5vw, 1.375rem);
+  --font-size-subtitle: clamp(1.125rem, 0.975rem + 0.75vw, 1.5rem);
+  --font-size-secondary: 0.875rem;
+  --font-size-meta: 0.8125rem;
+
+  --space-half: 0.25rem;
   --space-1: 0.5rem;
+  --space-1-5: 0.75rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2rem;
   --space-6: 3rem;
+  --space-8: 4rem;
+  --space-10: 5rem;
+  --space-12: 6rem;
   --content-width: 72rem;
+  --reading-width: 65ch;
   --page-padding: clamp(var(--space-2), 5vw, var(--space-3));
+  --section-spacing: clamp(var(--space-8), 7vw, var(--space-12));
+  --divider: 1px solid var(--color-border);
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --transition-duration: 180ms;
 }
 
 *,
@@ -31,53 +66,97 @@
   html {
     scroll-behavior: smooth;
   }
+
+  a {
+    transition: text-underline-offset var(--transition-duration);
+  }
 }
 
 body {
   margin: 0;
   overflow-wrap: anywhere;
-
-  font-family: system-ui, sans-serif;
-  line-height: 1.6;
-
+  font-family: var(--font-sans);
+  line-height: 1.65;
   color: var(--color-text);
-  background: var(--color-background);
+  background: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+strong {
+  font-weight: 600;
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.2;
   letter-spacing: -0.025em;
 }
 
 h1 {
   font-size: var(--font-size-display);
-  line-height: 1;
+  line-height: 1.1;
 }
 
 h2 {
   font-size: var(--font-size-heading);
+  line-height: 1.2;
 }
 
 h3 {
   font-size: var(--font-size-title);
+  line-height: 1.35;
+}
+
+.portfolio-section {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--page-padding) var(--section-spacing);
+}
+
+.portfolio-section > h2 {
+  margin: 0 0 var(--space-3);
+  border-top: var(--divider);
+  padding-top: clamp(var(--space-4), 5vw, var(--space-8));
+}
+
+code,
+time,
+.section-number {
+  font-family: var(--font-mono);
+}
+
+time,
+.section-number {
+  font-size: var(--font-size-meta);
+  line-height: 1.5;
+}
+
+.section-number {
+  margin-inline-end: var(--space-1-5);
+  color: var(--color-accent);
+  font-weight: 500;
+  letter-spacing: normal;
 }
 
 a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--color-accent);
+  min-width: 44px;
+  color: var(--color-text);
   text-underline-offset: 0.2em;
 }
 
 a:is(:hover, :focus-visible, :active) {
-  color: var(--color-accent-hover);
   text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
 }
 
-a:focus-visible {
+:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
@@ -85,24 +164,32 @@ a:focus-visible {
 .action {
   justify-content: center;
   padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--color-accent);
-  border-radius: var(--space-1);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: var(--radius-md);
   font-weight: 600;
   text-decoration: none;
 }
 
 .action-primary {
-  color: var(--color-background);
-  background: var(--color-accent);
+  color: var(--color-action-text);
+  background: var(--color-action-bg);
+  border-color: var(--color-action-bg);
 }
 
-.action-primary:is(:hover, :focus-visible, :active) {
-  color: var(--color-background);
-  background: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
+.action:is(:hover, :focus-visible, :active) {
+  text-decoration: none;
 }
 
-.action-secondary:is(:hover, :focus-visible, :active) {
-  background: var(--color-surface);
-  border-color: var(--color-accent-hover);
+.action-primary:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--color-action-bg) 90%, var(--color-action-text));
+}
+
+.action-secondary:is(:hover, :focus-visible) {
+  background: var(--color-accent-subtle);
+  border-color: var(--color-accent);
+}
+
+.action:active {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
