@@ -28,7 +28,7 @@ export class Projects {
       title: 'Portfólio pessoal',
       status: 'Publicado',
       description:
-        'Desenvolvi este site em Angular para apresentar meus projetos. A pré-renderização gera o HTML durante o build, e o Cloudflare Pages entrega a página com o conteúdo pronto para leitura.',
+        'Desenvolvi e publiquei este portfólio com Angular, TypeScript e SCSS. Configurei a pré-renderização para entregar o conteúdo em HTML estático e a hospedagem no Cloudflare Pages.',
       technologies: ['Angular', 'TypeScript', 'SCSS', 'Cloudflare Pages'],
       repositoryUrl: 'https://github.com/amauri-castro/portfolio-shell',
       demoUrl: 'https://amauricastro.dev.br/',
@@ -38,7 +38,7 @@ export class Projects {
       title: 'Estação Meteorológica',
       status: 'Em desenvolvimento',
       description:
-        'Estou desenvolvendo uma estação com ESP32 para coletar dados meteorológicos. Uma API em Spring Boot vai registrar as medições no PostgreSQL para consulta em um painel Angular.',
+        'Estou desenvolvendo uma estação meteorológica com ESP32 para coletar dados ambientais. O projeto prevê uma API REST em Spring Boot, armazenamento em PostgreSQL e um painel em Angular para acompanhar as medições.',
       technologies: ['ESP32', 'Java', 'Spring Boot', 'PostgreSQL', 'Angular'],
       repositoryUrl: 'https://github.com/amauri-castro/estacao-meteorologica',
     },
